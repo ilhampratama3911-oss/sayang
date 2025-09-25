@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun — Malam Romantis ✨</title>
+  <style>
+    :root{--pink:#ff66b2;--accent:#ff4da6}
+    html,body{
+      margin:0;
+      font-family:'Comic Sans MS',cursive,sans-serif;
+      background:#030412;
+      color:#fff;
+      height:auto; /* body bisa tinggi sesuai konten */
+    }
+
+    /* NIGHT SKY BASE */
+    body{background: radial-gradient(ellipse at bottom, #071428 0%, #02040a 60%, #000 100%);}
+
+    /* STARS LAYERS */
+    .stars, .stars2{position:fixed;inset:0;pointer-events:none;z-index:1;}
+    .stars::after{content:'';position:absolute;left:50%;top:50%;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:-100px -200px #fff,200px -300px #fff,350px -40px #fff,-280px 80px #fff,420px 220px #fff,-420px 320px #fff,10px -420px #fff,-560px -120px #fff,600px -200px #fff,-700px 10px #fff,820px 140px #fff,-900px 260px #fff;transform:translate(-50%,-50%);opacity:.9;animation:twinkle 4s infinite}
+    .stars2::after{content:'';position:absolute;left:50%;top:50%;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:-50px -90px #fff,120px -130px #fff,240px -20px #fff,-200px 40px #fff,320px 160px #fff;transform:translate(-50%,-50%);opacity:.7;animation:twinkle 3.6s infinite reverse}
+    @keyframes twinkle{0%{opacity:.3;filter:blur(.2px)}50%{opacity:1;filter:blur(0)}100%{opacity:.3;filter:blur(.2px)}}
+
+    /* MOON */
+    .moon{position:fixed;right:8%;top:8%;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #fff 0%, #ffe 10%, #f6e8c3 35%, #e6d8a8 60%, #bfae7a 100%);box-shadow:0 0 30px rgba(255,240,200,.12),0 0 80px rgba(255,200,240,0.04);filter:drop-shadow(0 6px 18px rgba(0,0,0,.6));z-index:8;animation:moonGlow 6s ease-in-out infinite}
+    @keyframes moonGlow{0%{transform:translateY(0) scale(1);box-shadow:0 0 30px rgba(255,240,200,.08)}50%{transform:translateY(-6px) scale(1.03);box-shadow:0 0 40px rgba(255,240,200,.16)}100%{transform:translateY(0) scale(1);box-shadow:0 0 30px rgba(255,240,200,.08)}}
+
+    /* Birds */
+    .bird{position:fixed;top:30%;left:-10%;width:60px;height:30px;z-index:9;pointer-events:none;opacity:.95}
+    .bird svg{width:100%;height:100%}
+    .bird.fly{animation:flyAcross 12s linear infinite}
+    .bird.fly.delay{animation-delay:3s}
+    @keyframes flyAcross{0%{transform:translateX(0) translateY(0) rotate(0) scale(.9)}50%{transform:translateX(110vw) translateY(-8vh) rotate(6deg) scale(1)}100%{transform:translateX(220vw) translateY(0) rotate(0) scale(.9)}}
+
+    /* Petals falling */
+    .petal{position:fixed;top:-10vh;left:10%;font-size:20px;z-index:7;pointer-events:none;opacity:0.95;transform-origin:center;animation:petalFall 8s linear infinite}
+    @keyframes petalFall{0%{transform:translateY(0) rotate(0) scale(.9)}100%{transform:translateY(120vh) rotate(720deg) scale(.7);opacity:0}}
+
+    /* PAGE CARD */
+    .wrap{position:relative;z-index:10;display:flex;justify-content:center;padding:40px;}
+    .card{
+      width:min(920px,94%);
+      max-width:100%;
+      max-height:80vh;
+      overflow-y:auto;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      backdrop-filter:blur(6px);
+      box-shadow:0 12px 40px rgba(0,0,0,0.6);
+      text-align:center;
+    }
+
+    h1{margin:0;font-size:36px;color:var(--accent);text-shadow:0 8px 24px rgba(255,77,166,0.06);animation:headlinePulse 2.4s ease-in-out infinite}
+    @keyframes headlinePulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    .typing-text{margin:18px auto 0 auto;max-width:760px;text-align:left;white-space:pre-line;font-size:18px;color:#fff;border-right:3px solid rgba(255,102,178,0.85);padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border-radius:12px}
+    .controls{display:flex;justify-content:center;margin-top:20px;gap:14px}
+    .confetti-btn{padding:12px 24px;border-radius:28px;border:0;background:linear-gradient(90deg,var(--accent),#ff3385);color:white;font-weight:700;cursor:pointer}
+
+    canvas#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+
+    /* shooting star */
+    .shooting{position:fixed;width:3px;height:3px;background:linear-gradient(90deg,#fff, rgba(255,255,255,0.2));box-shadow:0 0 12px rgba(255,255,255,0.8);border-radius:2px;pointer-events:none;z-index:9}
+
+    @media (max-width:600px){h1{font-size:26px}.typing-text{font-size:16px;padding:14px}}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+
+  <div class="moon" aria-hidden="true"></div>
+
+  <div class="bird fly" aria-hidden="true">
+    <svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg"><path d="M2 20c12-6 18-12 30-10 6 1 10 6 18 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="bird fly delay" aria-hidden="true">
+    <svg viewBox="0 0 64 32" xmlns="http://www.w3.org/2000/svg"><path d="M2 20c12-6 18-12 30-10 6 1 10 6 18 8" fill="none" stroke="#ffd6eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="petal" style="left:10%;animation-duration:9s">🌸</div>
+  <div class="petal" style="left:40%;animation-duration:11s">🌸</div>
+  <div class="petal" style="left:70%;animation-duration:10s">🌸</div>
+
+  <div class="wrap">
+    <div class="card">
+      <h1>🎉 HEHEHE HAI SAYANGG LOVE YOU MORE SELAMAT ULANG TAHUNN ADEKK !!😗🤍</h1>
+      <div id="introText" class="typing-text" aria-live="polite"></div>
+      <div class="controls">
+        <button class="confetti-btn" onclick="launchConfetti()">🎊 Klik untuk Kejutan 🎊</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="fireworks"></canvas>
+
+  <audio id="song" src="song.mp3" autoplay loop></audio>
+  <audio id="typeSound" src="https://www.soundjay.com/mechanical/typewriter-key-1.mp3"></audio>
+  <audio id="popSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+
+  <script>
+    /* Typing */
+    const introTextStr = `Ucapan selamat ulang tahun buat adek kesayangane mas dibaca sayangg nggeh pelan-pelan aja ya kaleh diresapi kata-katane mas😘 \n\nUntuk pertama dan terakhir kalinya mas mengucapkan selamat ulang tahun untuk perempuan yang mas palingg sayangi sepenuh hatine mass ya itu adekk😗🤍\n\nSelamat ulang tahun sayangg nggeh ulang tahune adekk ke berapa ini ke-20 yaa ciee-ciee sayangg sudah berkepala dua adekk niki ndak mpun dewasa adekk masyaAllah tabarakAllah tambah besar adekk nggeh🤭\n\nSelamat bertambah umur sayangg, doane mas niki semoga diumur adekk sekarangg adekk jauh lebih baik sayangg nggeh dari sebelum-sebelumnyaa nggeh, adek semakin paham mana seng baik mana seng buruk nggeh, semoga adekk menjadi pribadi yang baik lagi kedepan buat dirine adekk, buat mas tentunya, buat keluargane adekk jugaa, buat orang lain juga sayangg. Semoga adekk selalu dalam lindungan Allah, selalu taat sama Allah dan orang tua sayangg nggeh selalu manut sama mas nggeh nggak boleh ngebantah nggeh sayanggg🤭, selalu bertambah iman juga, ibadahnya dikencengi lagi sayangg nggeh, semoga adekk selalu kuat menghadapi hari"ne adekk nggeh, selalu dikelilingi orang" baikk, sukses selalu buat adekk semangat kuliahnya sayangg nggeh bentar lagi wisuda katane mau nikah sama mas nek mpun bar kuliahe nembe tunangan sama mas🤭🤍, dann yang paling penting semoga hubungane mas sama adekk tetep bertahan selamanya langgeng sampe nek mpun halal sayangg nggeh🤍\n\nEmmm pesane mas niki sayangg buatt adekk, adekk nggak bolehh bosen" nggeh sama mas sayangg selalu sama mas sayangg nggeh nggak bolehh nyerahh tetap semangatt adek nek capek kan adekk ada mas selalu seng ada buat adekk teruss, adekk nggak boleh berubah sayangg nggeh nek berubah harus jadi lebih baik sayangg nggeh😗, sak niki kan sampun besarr adekk nggeh bertambah umure ampun nuruti egone adekk nggeh nek sama mas nggeh ampun gengsi" sayangg nggeh biasa mawon🤭, terusss apa ya terimakasih adekk sampun nerima mas nek kehidupane adekk nggeh mas mencoba sayangg sama adekk teruss selau cinta sama adekk meskipun awale beratt mas yakin adekk sagett yakinn percaya sama mas sayangg, terimakasihh adekk yang selalu buat hari"ne mas selalu senang bahagia semenjak ada adekk, maafin mas juga sayangg nggeh nek mas niki ada salahh seng buat adekk nesu" terus biasanya ndak tapi adekk nek ngoten ampun wegah bosen sama mas nggeh sayangg nggak boleh wegahh, terimakasih juga adekk sampun sabar ngadepi mas nggeh sayanggg seng dimana mas selalu khawatir sama adekk takut nek adekk aneh" mas ngoten niku karena takut kehilangan adekk, terimakasih juga sayangg sampun nemenin mas terus sayangg nggeh selalu jadi tempat cerita terbaik buat mas, dan meskipun mas mboten orang pertama dan mas hanya orang baru yang dimana seng mboten seberuntung orang lama nggeh sayangg seng dimana itu pastinya dicintai adekk dengan hebatt dan bukan orang pertama kalinya juga yang menyatakan cinta dan sayangg nek adekk tapi mas tulus sayangg sama adekk nggak main" mas sayangg sama adekk mau bagaimanapun mas tetep sayangg sama adekk, dan meskipun mas mboten orang pertama dan mas hanya orang baru yang dimana seng mboten seberuntung orang lama nggeh sayangg seng dimana itu pastinya dicintai adekk dengan hebatt dan bukan orang pertama kalinya juga yang menyatakan cinta dan sayangg nek adekk tapi mas tulus sayangg sama adekk nggak main" mas sayangg sama adekk mau bagaimanapun mas tetep sayangg sama adekk🤍`;
+    const introEl = document.getElementById('introText');
+    const typeAudio = document.getElementById('typeSound');
+    let idx = 0;
+    function typeLoop(){
+      if(idx < introTextStr.length){
+        const ch = introTextStr.charAt(idx);
+        introEl.innerHTML += ch;
+        if(ch !== ' ' && ch !== '\n'){
+          try{ typeAudio.currentTime = 0; typeAudio.play(); }catch(e){}
+        }
+        idx++;
+        setTimeout(typeLoop, 48);
+      }
+    }
+    typeLoop();
+
+    /* Petals dynamic addition */
+    function spawnPetal(){
+      const p = document.createElement('div'); p.className='petal'; p.innerHTML = '🌺';
+      p.style.left = Math.random()*100 + 'vw'; p.style.fontSize = (14 + Math.random()*18) + 'px';
+      p.style.animationDuration = (6 + Math.random()*6) + 's'; document.body.appendChild(p);
+      setTimeout(()=>p.remove(),9000);
+    }
+    setInterval(spawnPetal, 1400);
+
+    /* Shooting stars */
+    function shootStar(){
+      const s = document.createElement('div'); s.className='shooting';
+      s.style.left = (-5 + Math.random()*10) + 'vw'; s.style.top = (5 + Math.random()*40) + 'vh';
+      s.style.width = (2 + Math.random()*4) + 'px'; s.style.opacity = 1; s.style.zIndex = 9;
+      document.body.appendChild(s);
+      const dur = 900 + Math.random()*800;
+      s.style.transition = `transform ${dur}ms linear, opacity ${dur}ms linear`;
+      requestAnimationFrame(()=>{ s.style.transform = `translate(${120 + Math.random()*40}vw, ${20 + Math.random()*40}vh) rotate(-20deg)`; s.style.opacity = 0; });
+      setTimeout(()=> s.remove(), dur+100);
+    }
+    setInterval(shootStar, 2200);
+
+    /* Confetti & fireworks */
+    function launchConfetti(){
+      const pop = document.getElementById('popSound'); try{ pop.currentTime = 0; pop.play(); }catch(e){}
+      for(let i=0;i<140;i++){
+        const el = document.createElement('div'); el.className='confetti-piece';
+        const w = 6 + Math.random()*18; const h = 6 + Math.random()*18; el.style.width = w+'px'; el.style.height = h+'px';
+        el.style.left = Math.random()*100+'vw'; el.style.top = '-10vh'; el.style.background = getRandomColor();
+        el.style.transform = `rotate(${Math.random()*360}deg)`; el.style.animation = `confettiFall ${2 + Math.random()*3}s linear forwards`;
+        document.body.appendChild(el); setTimeout(()=>el.remove(),6000);
+      }
+      createFireworks();
+    }
+    function getRandomColor(){const colors=['#ff4da6','#ffcc00','#33ccff','#66ff66','#ff6633','#9966ff','#ffee66','#66ffdd'];return colors[Math.floor(Math.random()*colors.length)];}
+
+    /* Canvas fireworks */
+    const canvas = document.getElementById('fireworks'); const ctx = canvas.getContext('2d');
+    function resize(){canvas.width = window.innerWidth; canvas.height = window.innerHeight;} window.addEventListener('resize', resize); resize();
+    const particles = [];
+    function createFireworks(){
+      const cx = Math.random()*canvas.width; const cy = Math.random()*canvas.height/2; const color = getRandomColor();
+      for(let i=0;i<60;i++){ particles.push({x:cx,y:cy,dx:(Math.random()-0.5)*6,dy:(Math.random()-0.5)*6-2,life:1,dec:0.02,color}) }
+    }
+    function render(){ ctx.clearRect(0,0,canvas.width,canvas.height); for(let i=particles.length-1;i>=0;i--){ const p=particles[i]; p.x+=p.dx; p.y+=p.dy; p.dy+=0.06; p.life-=p.dec; ctx.beginPath(); ctx.fillStyle=p.color; ctx.globalAlpha = Math.max(0,p.life); ctx.fillRect(p.x,p.y,3,3); if(p.life<=0) particles.splice(i,1);} requestAnimationFrame(render);} render();
+    setInterval(()=>{ if(Math.random()<0.7) createFireworks(); }, 1800);
+
+    // initial confetti once
+    window.addEventListener('load', ()=> setTimeout(()=> launchConfetti(), 900));
+  </script>
+</body>
+</html>
